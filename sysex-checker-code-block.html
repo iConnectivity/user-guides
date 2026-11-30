@@ -1,0 +1,392 @@
+<!--
+  iConnectivity SysEx Checker — paste this ENTIRE file into a Squarespace Code Block
+  on its own page (for example /sysex-checker).
+  It runs tools/sysex_check.py from the user-guides repository in the browser (Pyodide),
+  so the website and the command-line tool always give the same answers.
+  Only the CONFIG section below normally needs editing.
+-->
+<script>
+window.ICX_SYSEX_CONFIG = {
+  // The checker itself: tools/sysex_check.py in the public user-guides repository.
+  checkerUrl: "https://cdn.jsdelivr.net/gh/iConnectivity/user-guides@main/tools/sysex_check.py",
+  // Python for the browser (Pyodide). Loaded once, the first time the page opens.
+  pyodideUrl: "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/",
+  // Address of the User Guide page on your site, for the reference links.
+  guidePage: "/user-guides",
+  // Link and highlight color. #00aeef = your site's cyan (same as the User Guide).
+  accent: "#00aeef",
+  // "auto" measures your site header (including the fixed mobile bar). Or a number of pixels.
+  topOffset: "auto"
+};
+</script>
+
+<style>
+/* Same look as the User Guide page (Squarespace Brine template, Futura PT). */
+.sqs-block:has(#icx-sysex) { width: 100% !important; max-width: none !important; }
+#icx-sysex {
+  --icx-font: futura-pt, "Futura PT", Futura, "Helvetica Neue", Arial, sans-serif;
+  --icx-mono: Menlo, Consolas, "Courier New", monospace;
+  --icx-text: #464444;
+  --icx-heading: #111;
+  --icx-accent: #00aeef;
+  --icx-button: #272727;
+  --icx-nav: rgba(0,0,0,.7);
+  --icx-muted: #6e6e6e;
+  --icx-line: #ddd;
+  --icx-soft: #f6f6f6;
+  --icx-bad: #b3261e;
+  --icx-good: #1e7d43;
+  --icx-top: 0px;
+  --icx-sidebar-w: 260px;
+  display: grid;
+  grid-template-columns: var(--icx-sidebar-w) minmax(0, 1fr);
+  gap: 64px;
+  align-items: start;
+  font-family: var(--icx-font);
+  font-size: 18px; line-height: 1.8em; letter-spacing: .02em; font-weight: 400;
+  color: var(--icx-text);
+  text-align: left;
+}
+#icx-sysex *, #icx-sysex *::before, #icx-sysex *::after { box-sizing: border-box; }
+
+/* ---------- Left window ---------- */
+#icx-sysex .icx-sidebar {
+  position: sticky; top: calc(var(--icx-top) + 30px);
+  max-height: calc(100vh - var(--icx-top) - 60px); overflow-y: auto; overscroll-behavior: contain;
+  padding: 0 24px 0 0; border-right: 1px solid var(--icx-line); scrollbar-width: thin;
+}
+#icx-sysex .icx-label {
+  display: block; margin: 0 0 12px;
+  font-family: var(--icx-font); font-size: 13px; line-height: 1.4; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--icx-heading);
+}
+#icx-sysex .icx-side-list { list-style: none; margin: 0 0 36px; padding: 0; }
+#icx-sysex .icx-side-list li { margin: 0; padding: 0; }
+#icx-sysex .icx-side-list a, #icx-sysex .icx-side-list button {
+  display: block; width: 100%; padding: 6px 0 6px 14px; margin-left: -1px;
+  border: 0; border-left: 2px solid transparent; background: none; cursor: pointer; text-align: left;
+  font-family: var(--icx-font); font-size: 16px; line-height: 1.35; letter-spacing: .02em;
+  color: var(--icx-nav); text-decoration: none; transition: color .15s ease-out;
+}
+#icx-sysex .icx-side-list a:hover, #icx-sysex .icx-side-list button:hover { color: var(--icx-heading); }
+#icx-sysex .icx-side-list button.is-active { color: var(--icx-accent); border-left-color: var(--icx-accent); }
+#icx-sysex .icx-side-list small { display: block; font-size: 13px; color: var(--icx-muted); }
+#icx-sysex .icx-toggle { display: none; }
+
+/* ---------- Body ---------- */
+#icx-sysex .icx-body { min-width: 0; overflow-wrap: break-word; }
+#icx-sysex .icx-body h1, #icx-sysex .icx-body h2, #icx-sysex .icx-body h3 {
+  font-family: var(--icx-font); font-weight: 400; font-style: normal; letter-spacing: 0; text-transform: none;
+  color: var(--icx-heading);
+}
+#icx-sysex .icx-body h1 { font-size: 56px; line-height: 1.05em; margin: 0 0 .6em; }
+#icx-sysex .icx-body h2 { font-size: 32px; line-height: 1.2em; margin: 2.2em 0 .6em; padding-top: 1.1em; border-top: 1px solid var(--icx-line); }
+#icx-sysex .icx-body h3 { font-size: 24px; line-height: 1.2em; margin: 1.8em 0 .5em; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+#icx-sysex .icx-body p { margin: 0 0 1em; }
+#icx-sysex .icx-body strong { font-weight: 600; color: var(--icx-heading); }
+#icx-sysex .icx-body a {
+  color: var(--icx-accent); text-decoration: none; padding-bottom: .05em;
+  border-bottom: 1px solid color-mix(in srgb, var(--icx-accent) 30%, transparent);
+}
+#icx-sysex .icx-body code { font-family: var(--icx-mono); font-size: .8em; letter-spacing: 0; background: var(--icx-soft); padding: .15em .4em; }
+#icx-sysex .icx-body pre {
+  margin: 0 0 1em; background: var(--icx-soft); border: 1px solid var(--icx-line); padding: 16px 18px;
+  overflow-x: auto; font-family: var(--icx-mono); font-size: 14px; line-height: 1.6; letter-spacing: 0;
+  white-space: pre-wrap; word-break: break-word;
+}
+#icx-sysex .icx-body blockquote { margin: 1.2em 0; padding: 0 0 0 1.618em; border-left: 1px solid var(--icx-line); }
+#icx-sysex .icx-body blockquote.is-bad { border-left: 2px solid var(--icx-bad); }
+#icx-sysex .icx-body blockquote ul { margin: .2em 0 0; padding-left: 1.2em; }
+#icx-sysex .icx-body blockquote li { margin: .2em 0; }
+
+/* input */
+#icx-sysex .icx-input {
+  display: block; width: 100%; min-height: 140px; margin: 0 0 18px; padding: 14px 16px;
+  font-family: var(--icx-mono); font-size: 15px; line-height: 1.6; letter-spacing: 0; color: var(--icx-heading);
+  background: #fff; border: 1px solid #ccc; border-radius: 0; resize: vertical;
+}
+#icx-sysex .icx-input:focus-visible { outline: 2px solid var(--icx-accent); outline-offset: 2px; }
+#icx-sysex .icx-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 0 0 8px; }
+#icx-sysex .icx-btn {
+  display: inline-block; padding: 1em 2.5em; border: 2px solid var(--icx-button); border-radius: 0;
+  background: var(--icx-button); color: #fff; cursor: pointer;
+  font-family: var(--icx-font); font-size: 13px; line-height: 1.3; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase; transition: opacity .15s ease-out, background-color .15s, color .15s;
+}
+#icx-sysex .icx-btn:hover { opacity: .8; }
+#icx-sysex .icx-btn:disabled { opacity: .4; cursor: default; }
+#icx-sysex .icx-btn.is-outline { background: transparent; color: var(--icx-button); }
+#icx-sysex .icx-btn.is-outline:hover { background: var(--icx-button); color: #fff; opacity: 1; }
+#icx-sysex .icx-btn.is-small { padding: .6em 1.2em; font-size: 11px; }
+#icx-sysex .icx-btn:focus-visible { outline: 2px solid var(--icx-accent); outline-offset: 2px; }
+#icx-sysex .icx-status { font-size: 15px; color: var(--icx-muted); }
+#icx-sysex .icx-hint { font-size: 15px; line-height: 1.6; color: var(--icx-muted); margin: 0 0 1em; }
+
+/* results */
+#icx-sysex .icx-badge {
+  display: inline-block; padding: .35em .9em; font-size: 12px; line-height: 1.2; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase; color: #fff; background: var(--icx-good);
+}
+#icx-sysex .icx-badge.is-bad { background: var(--icx-bad); }
+#icx-sysex .icx-badge.is-info { background: var(--icx-accent); }
+#icx-sysex .icx-table-wrap { overflow-x: auto; margin: 1em 0 1.4em; }
+#icx-sysex table { border-collapse: collapse; width: 100%; font-size: 16px; line-height: 1.5; }
+#icx-sysex th, #icx-sysex td { border-bottom: 1px solid var(--icx-line); padding: 12px 16px 12px 0; text-align: left; vertical-align: top; }
+#icx-sysex th {
+  font-size: 13px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--icx-heading); border-bottom: 2px solid var(--icx-heading); width: 34%;
+}
+#icx-sysex td.is-bad { color: var(--icx-bad); }
+#icx-sysex .icx-copyrow { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 1.2em 0 .5em; }
+#icx-sysex .icx-copyrow .icx-label { margin: 0; }
+#icx-sysex .icx-foot { margin-top: 4em; padding-top: 2em; border-top: 1px solid var(--icx-line); font-size: 15px; line-height: 1.6; color: var(--icx-muted); }
+
+/* ---------- Tablets ---------- */
+@media (max-width: 1024px) {
+  #icx-sysex { gap: 40px; --icx-sidebar-w: 230px; }
+  #icx-sysex .icx-body h1 { font-size: 44px; }
+}
+/* ---------- Phones: the left window becomes a collapsible panel ---------- */
+@media (max-width: 800px) {
+  #icx-sysex { grid-template-columns: minmax(0, 1fr); gap: 28px; font-size: 17px; }
+  #icx-sysex .icx-sidebar {
+    position: static; max-height: none; overflow: visible; padding: 0;
+    border-right: 0; border-top: 1px solid var(--icx-line); border-bottom: 1px solid var(--icx-line);
+  }
+  #icx-sysex .icx-toggle {
+    display: flex; justify-content: space-between; align-items: center; width: 100%;
+    padding: 14px 0; font-family: var(--icx-font); font-size: 15px; font-weight: 400;
+    letter-spacing: .07em; text-transform: uppercase; color: var(--icx-heading);
+    background: transparent; border: 0; cursor: pointer;
+  }
+  #icx-sysex .icx-toggle::after { content: "+"; font-size: 22px; line-height: 1; letter-spacing: 0; }
+  #icx-sysex.panel-open .icx-toggle::after { content: "\2212"; }
+  #icx-sysex .icx-panel { display: none; padding: 4px 0 20px; }
+  #icx-sysex.panel-open .icx-panel { display: block; }
+  #icx-sysex .icx-body h1 { font-size: 32px; }
+  #icx-sysex .icx-body h2 { font-size: 28px; }
+  #icx-sysex .icx-body h3 { font-size: 22px; }
+  #icx-sysex .icx-btn { padding: 1em 1.6em; }
+}
+</style>
+
+<div id="icx-sysex">
+  <aside class="icx-sidebar" aria-label="SysEx Checker">
+    <button type="button" class="icx-toggle" aria-expanded="false">Examples &amp; reference</button>
+    <div class="icx-panel">
+      <span class="icx-label">Try an example</span>
+      <ul class="icx-side-list icx-examples"></ul>
+      <span class="icx-label">Reference</span>
+      <ul class="icx-side-list icx-refs"></ul>
+    </div>
+  </aside>
+
+  <article class="icx-body">
+    <h1>SysEx Message Checker</h1>
+    <p>Paste a SysEx message for an iConnectivity interface to check its header, length fields and checksum, and to decode Ack error codes. It works with both the TNG protocol (mioXL, mioXM, mioXC and PlayAUDIO) and the classic protocol (mio, iConnectMIDI, iConnectAUDIO, PlayAUDIO12 and AUDIO4c).</p>
+
+    <label class="icx-label" for="icx-sysex-input">SysEx message</label>
+    <textarea id="icx-sysex-input" class="icx-input" spellcheck="false" autocomplete="off"
+      placeholder="F0 00 01 73 7E 00 00 00 00 00 00 00 00 00 40 01 00 00 3F F7"></textarea>
+    <p class="icx-hint">Bytes can be written as <code>F0 00 01</code>, <code>0xF0, 0x00, 0x01</code> or <code>F00001</code>. Put <code>xx</code> in place of the checksum to have it calculated. You can paste several messages at once.</p>
+    <div class="icx-actions">
+      <button type="button" class="icx-btn icx-check" disabled>Check message</button>
+      <button type="button" class="icx-btn is-outline icx-clear">Clear</button>
+      <span class="icx-status" role="status">Loading the checker…</span>
+    </div>
+
+    <div class="icx-results" aria-live="polite"></div>
+
+    <div class="icx-foot">
+      <p>Everything is checked in your browser; nothing you paste is sent anywhere. The same checker is available as a command-line Python script: <a class="icx-src" href="#" target="_blank" rel="noopener">sysex_check.py</a>. <span class="icx-version"></span></p>
+    </div>
+  </article>
+</div>
+
+<script>
+(function () {
+  var C = Object.assign({
+    checkerUrl: "https://cdn.jsdelivr.net/gh/iConnectivity/user-guides@main/tools/sysex_check.py",
+    pyodideUrl: "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/",
+    guidePage: "/user-guides", accent: "#00aeef", topOffset: "auto"
+  }, window.ICX_SYSEX_CONFIG || {});
+  if (!/\/$/.test(C.pyodideUrl)) C.pyodideUrl += "/";
+
+  var root = document.getElementById("icx-sysex");
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = "1";
+  if (C.accent && C.accent !== "auto") root.style.setProperty("--icx-accent", C.accent);
+
+  var input = root.querySelector(".icx-input"),
+      btnCheck = root.querySelector(".icx-check"),
+      btnClear = root.querySelector(".icx-clear"),
+      status = root.querySelector(".icx-status"),
+      results = root.querySelector(".icx-results"),
+      toggle = root.querySelector(".icx-toggle");
+
+  // ---- match the site, like the User Guide page ----
+  function measureHeader() {
+    var topPx = 0;
+    if (C.topOffset !== "auto") topPx = +C.topOffset || 0;
+    else document.querySelectorAll("#header, header, .Header, .header, .Mobile-bar--top").forEach(function (h) {
+      if (root.contains(h)) return;
+      var pos = getComputedStyle(h).position, r = h.getBoundingClientRect();
+      if ((pos === "fixed" || pos === "sticky") && r.top <= 1 && r.bottom > 0 && r.height < window.innerHeight / 2)
+        topPx = Math.max(topPx, Math.round(r.bottom));
+    });
+    root.style.setProperty("--icx-top", topPx + "px");
+  }
+  var block = root.closest(".sqs-block");
+  if (block) { block.style.setProperty("width", "100%", "important"); block.style.setProperty("max-width", "none", "important"); }
+  for (var el = root.parentElement; el && el !== document.body; el = el.parentElement)
+    if (/hidden|clip/.test(getComputedStyle(el).overflow)) el.style.overflow = "visible";
+  measureHeader();
+  window.addEventListener("resize", measureHeader);
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  // ---- left window: examples and reference links ----
+  var EXAMPLES = [
+    { title: "Classic: GetDevice", note: "Find all classic devices",
+      bytes: "F0 00 01 73 7E 00 00 00 00 00 00 00 00 00 40 01 00 00 3F F7" },
+    { title: "TNG: discover devices", note: "Checksum left as xx",
+      bytes: "F0 00 01 73 7D 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 0A 01 01 01 07 03 01 04 01 04 00 xx F7" },
+    { title: "TNG: Ack with an error", note: "Reply from a mioXL",
+      bytes: "F0 00 01 73 7D 00 0E 00 00 00 09 52 00 00 00 01 00 00 00 07 00 05 40 00 03 06 10 31 F7" },
+    { title: "Classic: two mistakes", note: "Wrong length and checksum",
+      bytes: "F0 00 01 73 7E 00 0A 00 00 00 00 00 00 01 40 01 00 01 7A F7" }
+  ];
+  var exList = root.querySelector(".icx-examples");
+  exList.innerHTML = EXAMPLES.map(function (e, i) {
+    return '<li><button type="button" data-i="' + i + '">' + esc(e.title) + "<small>" + esc(e.note) + "</small></button></li>";
+  }).join("");
+  exList.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button"); if (!b) return;
+    exList.querySelectorAll("button").forEach(function (x) { x.classList.toggle("is-active", x === b); });
+    input.value = EXAMPLES[+b.dataset.i].bytes;
+    root.classList.remove("panel-open"); toggle.setAttribute("aria-expanded", "false");
+    runCheck(true);
+  });
+  var g = C.guidePage.replace(/#.*$/, "");
+  root.querySelector(".icx-refs").innerHTML = [
+    ["SysEx Commands (TNG)", g + "#sysex-tng"],
+    ["SysEx Commands (Classic)", g + "#sysex-classic"],
+    ["Product IDs (TNG)", g + "#sysex-tng/product-ids"],
+    ["Ack error codes (TNG)", g + "#sysex-tng/ack-message-class-0x40"]
+  ].map(function (r) { return '<li><a href="' + esc(r[1]) + '">' + esc(r[0]) + "</a></li>"; }).join("");
+  root.querySelector(".icx-src").href = C.checkerUrl;
+  toggle.addEventListener("click", function () {
+    var open = root.classList.toggle("panel-open");
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  // ---- load Python (Pyodide) and the checker ----
+  var py = null;
+  function loadScript(src) {
+    return new Promise(function (ok, fail) {
+      var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = function () { fail(new Error("could not load " + src)); };
+      document.head.appendChild(s);
+    });
+  }
+  var ready = (window.loadPyodide ? Promise.resolve() : loadScript(C.pyodideUrl + "pyodide.js"))
+    .then(function () { return Promise.all([
+      window.loadPyodide({ indexURL: C.pyodideUrl }),
+      fetch(C.checkerUrl, { cache: "no-cache" }).then(function (r) {
+        if (!r.ok) throw new Error(r.status + " loading sysex_check.py");
+        return r.text();
+      })
+    ]); })
+    .then(function (res) {
+      py = res[0];
+      py.FS.writeFile("sysex_check.py", res[1]);
+      py.runPython("import sys, json\nsys.path.insert(0, '.')\nimport sysex_check");
+      var ver = py.runPython("getattr(sysex_check, 'VERSION', '')");
+      if (ver) root.querySelector(".icx-version").textContent = "Checker version " + ver + ".";
+      status.textContent = "";
+      btnCheck.disabled = false;
+      if (input.value.trim()) runCheck(false);
+    })
+    .catch(function (e) {
+      status.textContent = "";
+      results.innerHTML = '<blockquote class="is-bad"><p><strong>The checker could not be loaded.</strong> ' + esc(e.message) +
+        ". Check your internet connection and reload the page.</p></blockquote>";
+    });
+
+  // ---- run a check ----
+  function runCheck(fromExample) {
+    if (!py) { status.textContent = "Still loading the checker…"; return; }
+    var text = input.value;
+    if (!text.trim()) { results.innerHTML = ""; return; }
+    var data;
+    try {
+      py.globals.set("_icx_text", text);
+      data = JSON.parse(py.runPython("json.dumps(sysex_check.check(_icx_text))"));
+    } catch (e) {
+      results.innerHTML = '<blockquote class="is-bad"><p><strong>Something went wrong while checking.</strong> ' + esc(String(e.message || e).split("\n").pop()) + "</p></blockquote>";
+      return;
+    }
+    renderResults(data);
+    if (!fromExample) exList.querySelectorAll("button").forEach(function (x) { x.classList.remove("is-active"); });
+    var y = results.getBoundingClientRect().top;
+    if (y > window.innerHeight - 80) results.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function renderResults(list) {
+    var multi = list.length > 1, html = "<h2>Result</h2>";
+    if (multi) {
+      var bad = list.filter(function (r) { return !r.ok; }).length;
+      html += "<p>" + list.length + " messages found. " + (bad ? bad + " with problems." : "All look correct.") + "</p>";
+    }
+    list.forEach(function (r, i) {
+      var ackErr = r.fields.filter(function (f) { return /error code/i.test(f[0]) && !/^0x00/.test(f[1]); })[0];
+      if (r.ok && ackErr) r.notes.unshift("The message itself is well-formed, but the device is reporting an error: " + ackErr[1].replace(/^0x[0-9A-F]{2} /, "") + ".");
+      var badge = !r.ok
+        ? '<span class="icx-badge is-bad">' + (r.problems.length === 1 ? "1 problem" : r.problems.length + " problems") + "</span>"
+        : ackErr ? '<span class="icx-badge is-bad">Device reported an error</span>'
+        : r.checksum && /computed/.test(r.checksum) ? '<span class="icx-badge is-info">Checksum added</span>'
+        : '<span class="icx-badge">Looks correct</span>';
+      html += "<h3>" + (multi ? "Message " + (i + 1) : esc(r.protocol || "Message")) + " " + badge + "</h3>";
+      if (r.problems.length) {
+        html += '<blockquote class="is-bad"><p><strong>Problems:</strong></p><ul>' +
+          r.problems.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul></blockquote>";
+      }
+      if (r.notes.length) {
+        html += "<blockquote>" + r.notes.map(function (n) { return "<p><strong>Note:</strong> " + esc(n) + "</p>"; }).join("") + "</blockquote>";
+      }
+      if (r.fields.length) {
+        html += '<div class="icx-table-wrap"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody>' +
+          r.fields.map(function (f) {
+            var isBad = (f[0] === "Checksum" && /wrong/.test(f[1])) ||
+                        (/length/i.test(f[0]) && (function () { var m = f[1].match(/^(\d+) \(actual (\d+)\)/); return m && m[1] !== m[2]; })()) ||
+                        (/error code/i.test(f[0]) && !/^0x00/.test(f[1]));
+            return "<tr><td>" + esc(f[0]) + '</td><td' + (isBad ? ' class="is-bad"' : "") + ">" + esc(f[1]) + "</td></tr>";
+          }).join("") + "</tbody></table></div>";
+      }
+      if (r.fixed) {
+        html += '<div class="icx-copyrow"><span class="icx-label">' + (r.ok ? "Complete message" : "With the correct checksum") +
+          '</span><button type="button" class="icx-btn is-outline is-small icx-copy" data-copy="' + esc(r.fixed) + '">Copy</button></div>' +
+          "<pre>" + esc(r.fixed) + "</pre>";
+        if (!r.ok && r.problems.length > 1) html += '<p class="icx-hint">Only the checksum has been corrected. Fix the other problems first, then check again.</p>';
+      } else if (r.bytes) {
+        html += '<span class="icx-label">Message checked</span><pre>' + esc(r.bytes) + "</pre>";
+      }
+    });
+    results.innerHTML = html;
+  }
+
+  results.addEventListener("click", function (ev) {
+    var b = ev.target.closest(".icx-copy"); if (!b) return;
+    var text = b.dataset.copy, done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () {});
+    else { var t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); done(); } catch (e) {} t.remove(); }
+  });
+  btnCheck.addEventListener("click", function () { runCheck(false); });
+  btnClear.addEventListener("click", function () {
+    input.value = ""; results.innerHTML = ""; input.focus();
+    exList.querySelectorAll("button").forEach(function (x) { x.classList.remove("is-active"); });
+  });
+  input.addEventListener("keydown", function (ev) {
+    if (ev.key === "Enter" && (ev.metaKey || ev.ctrlKey)) { ev.preventDefault(); runCheck(false); }
+  });
+})();
+</script>

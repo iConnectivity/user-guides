@@ -66,3 +66,18 @@ Other colors and sizes are listed at the top of the `<style>` section (for examp
 
 - `iconnectivity.com/user-guides#playaudio2d` opens a specific guide.
 - `iconnectivity.com/user-guides#playaudio2d/updating-playaudio2d-firmware` opens a specific section.
+
+## 4. SysEx Message Checker page
+
+`sysex-checker-code-block.html` is a second Code Block for a separate page. It checks SysEx messages (header, length fields, checksum and Ack error codes) using the same Python script developers can run themselves, `tools/sysex_check.py`. The page runs that script in the visitor's browser with Pyodide, so nothing they paste is sent anywhere.
+
+1. In Squarespace, add a **Blank Page** called **SysEx Checker** (the slug becomes `/sysex-checker`).
+2. Add a **Code** block and paste all of `sysex-checker-code-block.html` into it. Keep **Display Source** off.
+3. Check the settings at the top:
+   - `checkerUrl` points to `https://cdn.jsdelivr.net/gh/iConnectivity/user-guides@main/tools/sysex_check.py`.
+   - `guidePage` is the address of your User Guide page (used for the reference links in the left column).
+4. Save and publish.
+
+The first visit takes a few seconds while the browser downloads Python (about 10 MB, cached afterwards). The **Check message** button switches on when it's ready.
+
+**Updating the checker:** edit `tools/sysex_check.py` on GitHub and commit, then purge it at `https://purge.jsdelivr.net/gh/iConnectivity/user-guides@main/tools/sysex_check.py`. The page doesn't need to be pasted again. The checker's `check()` function returns the results the page displays, so keep its output format the same when you change it (see the note at the top of the file).
