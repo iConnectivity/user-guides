@@ -25,7 +25,7 @@ Congratulations on the purchase of your new mio X-Series MIDI interface!
 - Ethernet RTP-MIDI Network port
 - OLED display with Parameter/Power Knob
 - Capacitive touch control panel
-- Sixteen recallable custom preset slots
+- Thirty-two recallable custom preset slots
 - Auracle X software (Mac OS, Windows) configuration and setup
 
 ### What's in the Box
