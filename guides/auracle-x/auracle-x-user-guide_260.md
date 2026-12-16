@@ -110,7 +110,7 @@ Both the PlayAUDIO12 and PlayAUDIO1U can be configured to use the ¼” TRS head
 
 | Shared Settings | |
 | :---- | :---- |
-| **Global Mute** | Mutes/unmutes all rear analog outputs not including headphones output. Mutes the first 24 Dante Transmit channels  on the PlayAUDIO2D.<br>Does not affect any headphone mix output |
+| **Global Mute** | Mutes/unmutes all rear analog outputs not including headphones output. Mutes the first 24 Dante Transmit channels  on the PlayAUDIO2D.<br>Does not affect any headphone mix output.<br>Not available on the PlayAUDIO12: mute its rear analog outputs from the front panel instead (see the PlayAUDIO12 note below). |
 | **Max All Levels** | Changes the level of output on rear analog outputs to maximum level |
 | | |
 
@@ -336,7 +336,14 @@ To Load a preset, click the **Load Preset** dropdown button and select the prese
 
 If your interface supports only a single preset the Presets page of Auracle X will present you with only two options: save the current settings to memory or load the last save settings to memory.
 
-> **Note:** To save current settings on the PlayAUDIO12 tap the rotary encoder on the front panel of the unit. All cap touch buttons will flash amber to indicate that settings at the preset level have been saved
+> **Note:** To save current settings on the PlayAUDIO12, press the rotary encoder on the front panel of the unit once while the rear outputs are unmuted. All cap touch buttons will flash amber to indicate that settings at the preset level have been saved.
+
+> **PlayAUDIO12 rotary encoder and muting:** The PlayAUDIO12 does not support Safe Mode and has no Global Mute in Auracle X. Use the rotary encoder on the front panel instead:
+> - **Double-press:** mutes the rear analog outputs. While muted, the cap touch LEDs flash amber in alternating rows.
+> - **Single press while muted:** unmutes the rear analog outputs. This does not save.
+> - **Single press while unmuted:** saves the current settings.
+>
+> If the cap touch LEDs are flashing amber in alternating rows, press the encoder once to unmute, then press it again to save.
 
 ### **Backup / Restore**
 
